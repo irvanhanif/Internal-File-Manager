@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\File;
 use App\Http\Requests\StoreFileRequest;
@@ -15,9 +16,32 @@ class FileController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $files = File::with(['folder', 'department', 'uploadedBy'])->paginate(15);
+        $query = File::with(['folder', 'department', 'uploadedBy']);
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', '%' . $search . '%')
+                  ->orWhere('name', 'like', '%' . $search . '%');
+            });
+        }
+
+        if ($request->filled('department_id')) {
+            $query->where('department_id', $request->department_id);
+        }
+
+        if ($request->has('folder_id')) {
+            $folderId = $request->query('folder_id');
+            if ($folderId === 'null' || $folderId === '') {
+                $query->whereNull('folder_id');
+            } else {
+                $query->where('folder_id', $folderId);
+            }
+        }
+
+        $files = $query->paginate(15);
         return FileResource::collection($files);
     }
 

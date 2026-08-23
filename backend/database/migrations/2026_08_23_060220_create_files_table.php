@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('files', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('folder_id')->index()->constrained('folders')->restrictOnDelete();
+            $table->foreignId('folder_id')->nullable()->index()->constrained('folders')->restrictOnDelete();
             $table->foreignId('department_id')->index()->constrained('departments')->restrictOnDelete();
             $table->foreignId('uploaded_by')->index()->constrained('users')->cascadeOnDelete();
             $table->string('name');

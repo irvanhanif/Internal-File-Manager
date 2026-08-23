@@ -24,7 +24,7 @@ class UpdateFileRequest extends FormRequest
         return [
             'title' => ['sometimes', 'required', 'string', 'max:255'],
             'department_id' => ['sometimes', 'required', 'integer', 'exists:departments,id'],
-            'folder_id' => ['sometimes', 'required', 'integer', 'exists:folders,id'],
+            'folder_id' => ['sometimes', 'nullable', 'integer', 'exists:folders,id'],
             'file' => ['sometimes', 'file', 'max:20480'],
         ];
     }

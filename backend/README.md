@@ -1,66 +1,88 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# File Management System - Backend
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Repositori ini berisi kode backend untuk aplikasi sistem manajemen berkas internal berbasis web. Backend ini dibangun menggunakan Laravel 11 dengan API RESTful, menyediakan kontrol autentikasi, manajemen folder dan file bertingkat, pembagian akses departemen, serta error handling terpusat.
 
-## About Laravel
+## Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Autentikasi API**: Menggunakan Laravel Sanctum dengan token-based authentication.
+- **Manajemen Folder**: Mendukung struktur folder bertingkat (hierarki parent-child) dengan pencegahan referensi memutar (circular references).
+- **Manajemen File**: Unggah, perbarui metadata, unduh, dan hapus file. File dapat diletakkan di root directory atau di dalam sub-folder tertentu.
+- **Pembagian Departemen**: Dokumen dapat disaring berdasarkan departemen tertentu.
+- **Akses Berbasis Role**: Memisahkan izin antara `admin` (kontrol penuh terhadap semua berkas, departemen, dan pengguna) serta `viewer` (hanya melihat dan mengunduh berkas).
+- **Error Handling Terpusat**: Seluruh respon error (not found, validasi, unauthorized) memiliki format JSON yang konsisten.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Persyaratan Sistem
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Sebelum menjalankan aplikasi backend, pastikan server lokal Anda telah terpasang:
+- **PHP**: versi `8.2.x` atau lebih tinggi
+- **Composer**: versi `2.2.x` atau lebih tinggi
+- **Database**: PostgreSQL (direkomendasikan versi `13` atau versi terbaru)
 
-## Learning Laravel
+## Teknologi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **Framework**: Laravel 11.x
+- **Database**: PostgreSQL (Development & Production)
+- **Pengujian**: PHPUnit / Artisan Test Tool
+- **Autentikasi**: Laravel Sanctum
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Panduan Instalasi & Menjalankan Project
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 1. Kloning Repositori & Masuk ke Folder
+Pastikan Anda sudah berada di folder root backend:
+```bash
+cd backend
+```
 
-## Laravel Sponsors
+### 2. Instalasi Dependensi
+Instal seluruh paket dependensi PHP menggunakan Composer:
+```bash
+composer install
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 3. Setup Environment File
+Salin file `.env.example` menjadi `.env`:
+```bash
+cp .env.example .env
+```
+Buka file `.env` yang baru dibuat, lalu sesuaikan konfigurasi database PostgreSQL Anda:
+```env
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=nama_database_anda
+DB_USERNAME=username_anda
+DB_PASSWORD=password_anda
+```
 
-### Premium Partners
+### 4. Generate Application Key
+Jalankan perintah berikut untuk membuat key enkripsi aplikasi:
+```bash
+php artisan key:generate
+```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+### 5. Jalankan Migrasi & Database Seeder
+Buat skema tabel dan masukkan data awal (departemen dan akun uji coba) ke dalam database:
+```bash
+php artisan migrate --seed
+```
 
-## Contributing
+### 6. Jalankan Server Lokal
+Nyalakan server development Laravel:
+```bash
+php artisan serve
+```
+Backend sekarang dapat diakses secara default di alamat `http://localhost:8000`.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## Data Akun Uji Coba
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Gunakan kredensial berikut untuk masuk melalui halaman login di frontend:
 
-## Security Vulnerabilities
+### 1. Akun Admin (Full Access)
+- **Email**: `admin@example.com`
+- **Password**: `password`
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 2. Akun Viewer (Read-only Access)
+- **Email**: `test@example.com`
+- **Password**: `password`

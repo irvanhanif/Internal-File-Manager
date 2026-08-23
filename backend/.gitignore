@@ -6,6 +6,12 @@
 /storage/*.key
 /storage/pail
 /vendor
+/storage/app/*
+!/storage/app/.gitignore
+/storage/framework/*
+!/storage/framework/.gitignore
+/storage/logs/*
+!/storage/logs/.gitignore
 .env
 .env.backup
 .env.production

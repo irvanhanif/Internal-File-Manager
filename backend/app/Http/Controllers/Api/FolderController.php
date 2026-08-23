@@ -20,6 +20,10 @@ class FolderController extends Controller
     {
         $query = Folder::query();
 
+        if ($request->filled('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
         if (!$request->boolean('all')) {
             $query->whereNull('parent_id');
         }

@@ -24,7 +24,7 @@ class StoreFileRequest extends FormRequest
         return [
             'title' => ['required', 'string', 'max:255'],
             'department_id' => ['required', 'integer', 'exists:departments,id'],
-            'folder_id' => ['required', 'integer', 'exists:folders,id'],
+            'folder_id' => ['nullable', 'integer', 'exists:folders,id'],
             'file' => ['required', 'file', 'max:20480'],
         ];
     }
